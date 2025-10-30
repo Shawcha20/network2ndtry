@@ -1,7 +1,9 @@
+// Host.cc
 #include <omnetpp.h>
 #include "helpers.h"
 #include <map>
 #include <vector>
+#include <cmath>
 using namespace omnetpp;
 using namespace std;
 
@@ -9,93 +11,143 @@ class Host : public cSimpleModule {
   private:
     string address;
     string department;
-    cMessage *sendTimer = nullptr;
-    vector<string> messageTypes = {"payroll", "ticket", "report", "meeting", "document"};
+    bool ipAssigned = false;
+    cMessage *activityTimer = nullptr;
+
+    // Global sequence: {sendTime, srcHostName, dstIP, msgType}
+    static const vector<tuple<double, string, string, string>> globalSequence;
+
+    // Get host color based on department
+    string getHostColor() {
+        if (department == "HR") return "red";
+        if (department == "Finance") return "blue";
+        if (department == "IT") return "green";
+        return "";
+    }
+
+    // Reset icon color
+    void resetIconColor() {
+        cDisplayString& disp = getParentModule()->getDisplayString();
+        disp.setTagArg("i", 1, ""); // clear color
+    }
+
+    // Set icon color
+    void setIconColor(const string& color) {
+        cDisplayString& disp = getParentModule()->getDisplayString();
+        disp.setTagArg("i", 1, color.c_str());
+    }
 
   protected:
     void initialize() override {
         address = par("address").stringValue();
         department = par("department").stringValue();
-        
-        // Start sending messages
-        sendTimer = new cMessage("sendTimer");
-        scheduleAt(simTime() + par("messageInterval").doubleValue(), sendTimer);
-        
-        EV_INFO << "Host " << address << " (" << department << ") initialized\n";
+
+        // DHCP Discover
+        auto *discover = new cMessage("DHCP_DISCOVER", DHCP_DISCOVER);
+        discover->addPar("requesterDept").setStringValue(department.c_str());
+        discover->addPar("src").setStringValue("0.0.0.0");
+        discover->addPar("dst").setStringValue("255.255.255.255");
+        send(discover, "ppp$o");
+
+        // Start activity checker
+        activityTimer = new cMessage("activity");
+        scheduleAt(simTime() + 1.0, activityTimer);
     }
 
     void handleMessage(cMessage *msg) override {
-        if (msg->isSelfMessage()) {
-            // Time to send a new message
-            sendRandomMessage();
-            // Schedule next sending time
-            scheduleAt(simTime() + par("messageInterval").doubleValue(), msg);
+        if (!ipAssigned && msg->getKind() == DHCP_OFFER) {
+            address = msg->par("ip").stringValue();
+            ipAssigned = true;
+            EV_INFO << "✅ Host " << address << " (" << department << ") assigned IP\n";
+            delete msg;
             return;
         }
 
-        // Handle incoming messages
-        switch (msg->getKind()) {
-            case DATA_REQUEST: {
-                // Create and send response
-                auto *response = createMessage(
-                    "response",
-                    DATA_RESPONSE,
-                    address.c_str(),
-                    SRC(msg),
-                    department.c_str(),
-                    TYPE(msg),
-                    uniform(1000, 5000)  // Random response size
-                );
-                send(response, "ppp$o");
-                EV_INFO << "Host " << address << " sent response to " << SRC(msg) << "\n";
-                break;
+        if (msg == activityTimer) {
+            checkAndSend();
+            delete msg;
+            return;
+        }
+
+        // Handle application messages
+        if (ipAssigned) {
+            if (msg->getKind() == DATA_REQUEST) {
+                auto *resp = createMessage("response", DATA_RESPONSE,
+                    address.c_str(), SRC(msg), department.c_str(), TYPE(msg), uniform(1000, 5000));
+                send(resp, "ppp$o");
+                EV_INFO << "📨 " << address << " replied to " << SRC(msg) << "\n";
+                delete msg;
+                return;
             }
-            case DATA_RESPONSE: {
-                EV_INFO << "Host " << address << " received " << MSG_SIZE(msg) 
-                       << " bytes response from " << SRC(msg) << " (" << DEPT(msg) 
-                       << ") for " << TYPE(msg) << "\n";
-                break;
+
+            if (msg->getKind() == DATA_RESPONSE) {
+                EV_INFO << "✅ " << address << " received response from " << SRC(msg) << "\n";
+                resetIconColor(); // reset after receiving
+                delete msg;
+                return;
             }
         }
+
         delete msg;
     }
 
-    void sendRandomMessage() {
-        // Select random destination department
-        vector<string> depts = {"HR", "Finance", "IT"};
-        string destDept;
-        do {
-            destDept = depts[intuniform(0, depts.size()-1)];
-        } while (destDept == department);
+    void checkAndSend() {
+        if (!ipAssigned) {
+            scheduleAt(simTime() + 0.5, activityTimer);
+            return;
+        }
 
-        // Select random destination host in that department
-        string destAddr = "192.16.";
-        if (destDept == "HR") destAddr += "1.";
-        else if (destDept == "Finance") destAddr += "2.";
-        else destAddr += "3.";
-        destAddr += to_string(10 + intuniform(0,1)); // Host number (10 or 11)
+        string myName = getParentModule()->getFullName();
+        double now = SIMTIME_DBL(simTime());
 
-        // Select random message type
-        string msgType = messageTypes[intuniform(0, messageTypes.size()-1)];
+        for (const auto& [t, srcName, dstIP, msgType] : globalSequence) {
+            if (fabs(now - t) < 0.5) { // ±0.5s window
+                if (myName == srcName) {
+                    // Send message
+                    auto *msg = createMessage("request", DATA_REQUEST,
+                        address.c_str(), dstIP.c_str(), department.c_str(), msgType.c_str(), uniform(500, 2000));
+                    send(msg, "ppp$o");
 
-        // Create and send message
-        auto *msg = createMessage(
-            "request",
-            DATA_REQUEST,
-            address.c_str(),
-            destAddr.c_str(),
-            department.c_str(),
-            msgType.c_str(),
-            uniform(500, 2000)  // Random request size
-        );
-        send(msg, "ppp$o");
-        EV_INFO << "Host " << address << " sent " << msgType << " request to " << destAddr << "\n";
+                    // Set host color
+                    setIconColor(getHostColor());
+
+                    EV_INFO << "📤 [" << t << "s] " << address << " (" << department << ") ➜ "
+                            << dstIP << " : " << msgType << "\n";
+
+                    // Schedule color reset after 2s
+                    cMessage *resetMsg = new cMessage("reset_color");
+                    scheduleAt(simTime() + 2.0, resetMsg);
+                    return;
+                }
+            }
+        }
+
+        // Keep checking
+        scheduleAt(simTime() + 0.5, activityTimer);
+    }
+
+    // Handle self-messages (including color reset)
+    void handleMessageWhenUp(cMessage *msg) override {
+        if (strcmp(msg->getName(), "reset_color") == 0) {
+            resetIconColor();
+            delete msg;
+            return;
+        }
+        // Fallback to normal handler
+        handleMessage(msg);
     }
 
     void finish() override {
-        cancelAndDelete(sendTimer);
-        sendTimer = nullptr;
+        if (activityTimer) cancelAndDelete(activityTimer);
     }
 };
-Define_Module(Host);
 
+// Global sequence: {time, srcHostName, dstIP, msgType}
+const vector<tuple<double, string, string, string>> Host::globalSequence = {
+    {5.0,  "hrHost1", "192.16.2.10", "report"},    // HR → Finance
+    {15.0, "hrHost1", "192.16.3.11", "ticket"},    // HR → IT
+    {25.0, "finHost1", "192.16.1.11", "payroll"},  // Finance → HR
+    {35.0, "finHost2", "192.16.3.10", "meeting"},  // Finance → IT
+    {45.0, "itHost1", "192.16.1.10", "document"},  // IT → HR
+    {55.0, "itHost2", "192.16.2.11", "report"}     // IT → Finance
+};

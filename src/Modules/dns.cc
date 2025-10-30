@@ -1,4 +1,4 @@
-
+// Switch.cc
 #include <omnetpp.h>
 #include "helpers.h"
 #include <map>
@@ -7,34 +7,47 @@ using namespace std;
 
 class Switch : public cSimpleModule {
   private:
-    map<string, int> macTable;  // IP address -> port mapping
-    
+    map<string, int> forwardingTable;  // Using IP-like node ID -> port
+
   protected:
     void initialize() override {
         EV_INFO << "Switch initialized\n";
     }
 
     void handleMessage(cMessage *msg) override {
+        // Check if message has src parameter
+        if (!msg->hasPar("src")) {
+            // It's a DHCP message — flood it
+            int n = gateSize("pppg");
+            for (int i = 0; i < n; i++) {
+                if (i != msg->getArrivalGate()->getIndex()) {
+                    send(msg->dup(), "pppg$o", i);
+                }
+            }
+            delete msg;
+            EV_INFO << "Switch flooding DHCP message\n";
+            return;
+        }
+
         string srcAddr = SRC(msg);
         int arrivalPort = msg->getArrivalGate()->getIndex();
-        
+
         // Learn source address
-        if (macTable.find(srcAddr) == macTable.end()) {
-            macTable[srcAddr] = arrivalPort;
+        if (forwardingTable.find(srcAddr) == forwardingTable.end()) {
+            forwardingTable[srcAddr] = arrivalPort;
             EV_INFO << "Switch learned: " << srcAddr << " -> port " << arrivalPort << "\n";
         }
-        
-        // Forward message
+
         string destAddr = DST(msg);
-        auto it = macTable.find(destAddr);
-        
-        if (it != macTable.end() && it->second != arrivalPort) {
-            // Known destination - forward to specific port
+        auto it = forwardingTable.find(destAddr);
+
+        if (it != forwardingTable.end() && it->second != arrivalPort) {
             send(msg, "pppg$o", it->second);
             EV_INFO << "Switch forwarding to known port " << it->second << "\n";
         } else {
             // Unknown destination or same port - flood
-            for (int i = 0; i < gateSize("pppg"); i++) {
+            int n = gateSize("pppg");
+            for (int i = 0; i < n; i++) {
                 if (i != arrivalPort) {
                     send(msg->dup(), "pppg$o", i);
                 }
@@ -44,7 +57,5 @@ class Switch : public cSimpleModule {
         }
     }
 };
+
 Define_Module(Switch);
-
-
-

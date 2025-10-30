@@ -1,0 +1,464 @@
+version 3
+run General-0-20251030-07:25:01-23892
+attr configname General
+attr datetime 20251030-07:25:01
+attr datetimef 20251030-072501
+attr experiment General
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network simple_dns_http.CompanyNet
+attr processid 23892
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config network simple_dns_http.CompanyNet
+config sim-time-limit 100s
+
+par CompanyNet.hrRouter.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrRouter.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrRouter.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrRouter.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hqRouter.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hqRouter.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hqRouter.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finRouter.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finRouter.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finRouter.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hqRouter.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hqRouter.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hqRouter.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itRouter.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itRouter.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itRouter.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hqRouter.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hqRouter.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hqRouter.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.hqRouter.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.hrDHCPServer.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrDHCPServer.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.hrDHCPServer.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrDHCPServer.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrDHCPServer.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.hrDHCPServer.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrRouter.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrRouter.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrRouter.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrSwitch.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrSwitch.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrSwitch.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrRouter.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrRouter.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrRouter.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.hrRouter.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.hrHost1.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrHost1.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.hrHost1.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrHost1.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrHost1.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.hrHost1.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrSwitch.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrSwitch.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrSwitch.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.hrHost2.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrHost2.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.hrHost2.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrHost2.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrHost2.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.hrHost2.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.hrSwitch.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.hrSwitch.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.hrSwitch.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.hrSwitch.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.finDHCPServer.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finDHCPServer.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.finDHCPServer.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finDHCPServer.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finDHCPServer.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.finDHCPServer.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finRouter.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finRouter.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finRouter.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finSwitch.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finSwitch.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finSwitch.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finRouter.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finRouter.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finRouter.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.finRouter.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.finHost1.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finHost1.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.finHost1.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finHost1.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finHost1.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.finHost1.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finSwitch.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finSwitch.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finSwitch.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.finHost2.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finHost2.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.finHost2.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finHost2.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finHost2.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.finHost2.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.finSwitch.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.finSwitch.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.finSwitch.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.finSwitch.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.itDHCPServer.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itDHCPServer.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.itDHCPServer.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itDHCPServer.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itDHCPServer.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.itDHCPServer.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itRouter.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itRouter.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itRouter.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[0].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itSwitch.pppg$o[0].channel disabled false
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[0].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itSwitch.pppg$o[0].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itSwitch.pppg$o[0].channel ber 0
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[0].channel per 0.01
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itRouter.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itRouter.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itRouter.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.itRouter.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.itHost1.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itHost1.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.itHost1.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itHost1.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itHost1.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.itHost1.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[1].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itSwitch.pppg$o[1].channel disabled false
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[1].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itSwitch.pppg$o[1].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itSwitch.pppg$o[1].channel ber 0
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[1].channel per 0.01
+attr mutable ""
+par CompanyNet.itHost2.ppp$o.channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itHost2.ppp$o.channel disabled false
+attr mutable ""
+par CompanyNet.itHost2.ppp$o.channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itHost2.ppp$o.channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itHost2.ppp$o.channel ber 0
+attr mutable ""
+par CompanyNet.itHost2.ppp$o.channel per 0.01
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[2].channel typename "\"simple_dns_http.P2P\""
+par CompanyNet.itSwitch.pppg$o[2].channel disabled false
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[2].channel delay 0.0002s
+attr mutable ""
+attr unit s
+par CompanyNet.itSwitch.pppg$o[2].channel datarate 1e+08bps
+attr mutable ""
+attr unit bps
+par CompanyNet.itSwitch.pppg$o[2].channel ber 0
+attr mutable ""
+par CompanyNet.itSwitch.pppg$o[2].channel per 0.01
+attr mutable ""
+par CompanyNet.hqRouter typename "\"simple_dns_http.Router\""
+par CompanyNet.hqRouter routes "\"192.16.1.0:0,192.16.2.0:1,192.16.3.0:2\""
+par CompanyNet.hqRouter address "\"192.16.0.1\""
+par CompanyNet.hrRouter typename "\"simple_dns_http.Router\""
+par CompanyNet.hrRouter routes "\"192.16.1.0:2,default:0\""
+par CompanyNet.hrRouter address "\"192.16.1.1\""
+par CompanyNet.hrDHCPServer typename "\"simple_dns_http.DHCPServer\""
+par CompanyNet.hrDHCPServer department "\"HR\""
+par CompanyNet.hrSwitch typename "\"simple_dns_http.Switch\""
+par CompanyNet.hrHost1 typename "\"simple_dns_http.Host\""
+par CompanyNet.hrHost1 address "\"0.0.0.0\""
+par CompanyNet.hrHost1 department "\"HR\""
+par CompanyNet.hrHost1 messageInterval 3.97937s
+attr unit s
+par CompanyNet.hrHost2 typename "\"simple_dns_http.Host\""
+par CompanyNet.hrHost2 address "\"0.0.0.0\""
+par CompanyNet.hrHost2 department "\"HR\""
+par CompanyNet.hrHost2 messageInterval 4.4928s
+attr unit s
+par CompanyNet.finRouter typename "\"simple_dns_http.Router\""
+par CompanyNet.finRouter routes "\"192.16.2.0:2,default:0\""
+par CompanyNet.finRouter address "\"192.16.2.1\""
+par CompanyNet.finDHCPServer typename "\"simple_dns_http.DHCPServer\""
+par CompanyNet.finDHCPServer department "\"Finance\""
+par CompanyNet.finSwitch typename "\"simple_dns_http.Switch\""
+par CompanyNet.finHost1 typename "\"simple_dns_http.Host\""
+par CompanyNet.finHost1 address "\"0.0.0.0\""
+par CompanyNet.finHost1 department "\"Finance\""
+par CompanyNet.finHost1 messageInterval 6.27965s
+attr unit s
+par CompanyNet.finHost2 typename "\"simple_dns_http.Host\""
+par CompanyNet.finHost2 address "\"0.0.0.0\""
+par CompanyNet.finHost2 department "\"Finance\""
+par CompanyNet.finHost2 messageInterval 9.29802s
+attr unit s
+par CompanyNet.itRouter typename "\"simple_dns_http.Router\""
+par CompanyNet.itRouter routes "\"192.16.3.0:2,default:0\""
+par CompanyNet.itRouter address "\"192.16.3.1\""
+par CompanyNet.itDHCPServer typename "\"simple_dns_http.DHCPServer\""
+par CompanyNet.itDHCPServer department "\"IT\""
+par CompanyNet.itSwitch typename "\"simple_dns_http.Switch\""
+par CompanyNet.itHost1 typename "\"simple_dns_http.Host\""
+par CompanyNet.itHost1 address "\"0.0.0.0\""
+par CompanyNet.itHost1 department "\"IT\""
+par CompanyNet.itHost1 messageInterval 4.61612s
+attr unit s
+par CompanyNet.itHost2 typename "\"simple_dns_http.Host\""
+par CompanyNet.itHost2 address "\"0.0.0.0\""
+par CompanyNet.itHost2 department "\"IT\""
+par CompanyNet.itHost2 messageInterval 9.75773s
+attr unit s
+par CompanyNet typename "\"simple_dns_http.CompanyNet\""
+
